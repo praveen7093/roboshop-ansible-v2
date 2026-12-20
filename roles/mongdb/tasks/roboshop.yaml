@@ -22,7 +22,7 @@
       register: ec2_output
 
 
-    # - name : print ec2 creation
+    # - name :  print ec2 creation
     #   debug:
     #     msg: "{{ ec2_output }}"
     - name : route 53 record
