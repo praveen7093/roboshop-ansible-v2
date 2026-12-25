@@ -45,44 +45,5 @@
 - name: restart application
   include_role:
     name: common
-    roles_from: restart
-
-
-    # - name: install mongodb client
-    #   dnf:
-    #     name: mongodb-mongosh
-    #     state: present
-
-    # - name: reload systemd
-    #   systemd_service:
-    #     name: catalogue
-    #     daemon_reload: true
-
-    # - name: start catalogue service
-    #   systemd_service:
-    #     name: catalogue
-    #     state: started
-    #     enabled: true
-
-    # - name: check whther data loaded or not
-    #   command: mongosh --host "{{ mongodb_host }}" --quiet --eval 'db.getSiblingDB("catalogue").products.countDocuments()'
-    #   register: product_count
-
-    # - name: print product count
-    #   debug:
-    #     msg : print "{{ product_count }}"
-
-    # - name: load the products
-    #   shell: mongosh --host "{{ mongodb_host }}" </app/db/master-data.js
-    #   when : product_count.stdout | int == 0
-
-    # - name: deamon reload
-    #   systemd_service:
-    #     name: catalogue
-    #     daemon_reload: true
-    # - name: start and enable catalogue
-    #   service:
-    #     name: catalogue
-    #     state: restarted
-    #     enabled: yes
+    tasks_from: restart
 
