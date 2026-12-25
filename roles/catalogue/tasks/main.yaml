@@ -9,67 +9,44 @@
     name: common
     tasks_from: nodejs
 
-    # - name: disable default node js
-    #   command: dnf module disable nodejs -y
+- name: systemd setup
+  include_role:
+    name: common
+    tasks_from: systemd-setup
 
-    # - name: enable nodejs 24
-    #   command: dnf module enable nodejs:24 -y
+- name: copy catalogue service file
+  template:
+    src: catalogue.service.j2
+    dest: /etc/systemd/system/catalogue.service
 
-    # - name: install nodejs
-    #   package:
-    #     name: nodejs
-    #     state: present
+- name: copy mongo repo
+  copy:
+    src: mongo.repo
+    dest: /etc/yum.repos.d/mongo.repo
 
-    # - name: create roboshop system user
-    #   user:
-    #     name: roboshop
-    #     create_home: false
-    #     home: /app
-    #     system: true
-    #     shell: /sbin/nologin
-    #     comment: "roboshop system user"
+- name: install mongodb client
+  dnf:
+    name: mongodb-mongosh
+    state: present
 
-    # - name: remove existing app directory
-    #   file:
-    #     path: /app
-    #     state: absent
+- name: check whether data loaded or not
+  command: mongosh --host "{{ mongodb_host }}" --quiet --eval 'db.getSiblingDB("catalogue").products.countDocuments()'
+  register: product_count
 
-    # - name: remove catalogue.zip
-    #   file:
-    #     path: /tmp/catalogue.zip
-    #     state: absent
+- name: print product count
+  debug:
+      msg : print "{{ product_count }}"
 
-    # - name: create directory
-    #   file:
-    #     path: /app
-    #     state: directory
-    #     owner: roboshop
-    #     group: roboshop
+- name: load the products
+  shell: mongosh --host "{{ mongodb_host }}" </app/db/master-data.js
+  when : product_count.stdout | int == 0
 
-    # - name: download catalogue application
-    #   get_url:
-    #     url: https://raw.githubusercontent.com/daws-92s/roboshop-documentation/refs/heads/main/artifacts/catalogue-v4.zip
-    #     dest: /tmp/catalogue.zip
 
-    # - name: unzip the file
-    #   unarchive:
-    #     src: /tmp/catalogue.zip
-    #     dest: /app
-    #     remote_src: yes
+- name: restart application
+  include_role:
+    name: common
+    roles_from: restart
 
-    # - name: install dependencies
-    #   community.general.npm:
-    #     path: /app
-
-    # - name: copy catalogue service file
-    #   template:
-    #     src: catalogue.service.j2
-    #     dest: /etc/systemd/system/catalogue.service
-
-    # - name: copy mongo repo
-    #   copy:
-    #     src: mongo.repo
-    #     dest: /etc/yum.repos.d/mongo.repo
 
     # - name: install mongodb client
     #   dnf:
