@@ -1,0 +1,14 @@
+- name: disable default node js
+  command: dnf module disable nodejs -y
+
+- name: enable nodejs 24
+  command: dnf module enable nodejs:24 -y
+
+- name: install nodejs
+  package:
+    name: nodejs
+    state: present
+
+- name: install dependencies
+  community.general.npm:
+  path: /app
