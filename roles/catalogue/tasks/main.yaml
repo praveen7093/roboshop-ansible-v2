@@ -1,13 +1,13 @@
    
-  - name: application setup
-    include_role:
-    name: common
-    tasks_from: app-setup
+- name: application setup
+  include_role:
+  name: common
+  tasks_from: app-setup
 
 - name: nodejs setup
-    include_role:
-    name: common
-    tasks_from: nodejs
+  include_role:
+  name: common
+  tasks_from: nodejs
 
     # - name: disable default node js
     #   command: dnf module disable nodejs -y
