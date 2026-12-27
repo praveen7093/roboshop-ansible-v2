@@ -3,6 +3,8 @@ ansible_password: "{{ vault_ansible_password }}"
 mysql_password: "{{ vault_mysql_root_password }}"
 rabbitmq_user: "{{ vault_rabbitmq_user }}"
 rabbitmq_password: "{{ vault_rabbitmq_password }}"
+shipping_user: "{{ vault_shipping_user }}"
+shipping_password: " {{ vault_shipping_password }}"
 
 mongodb_host: mongodb.koladaws.store
 user_host: user.koladaws.store
@@ -16,3 +18,6 @@ cart_host: cart.koladaws.store
 # mysql_password: RoboShop@1
 # ansible_user: ec2-user
 # ansible_password: DevOps321
+
+# shipping_db_user: shipping
+# shipping_db_password: RoboShop@1
