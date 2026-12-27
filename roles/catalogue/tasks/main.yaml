@@ -1,6 +1,7 @@
 - name: print variables
   debug:
     msg: "Course: {{ course }}, Durations : {{ durations }}"   
+    
 - name: application setup
   include_role:
     name: common
