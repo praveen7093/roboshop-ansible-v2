@@ -6,7 +6,7 @@
 - name: java setup
   include_role:
     name: common
-    taks_from: java
+    tasks_from: java
 
 - name: systemd setup
   include_role:
