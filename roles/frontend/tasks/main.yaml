@@ -1,0 +1,43 @@
+    - name: install nginx
+      include_role:
+        name: common
+        tasks_from: nginx
+
+    - name: Find all files and subdirectories inside the target folder
+      ansible.builtin.find:
+        paths: /usr/share/nginx/html/
+        file_type: any
+        hidden: true
+        recurse: true
+      register: dir_contents
+
+    - name: print dir_content
+      debug:
+        msg: "{{ dir_contents }}"
+
+    - name: Remove the found contents
+      ansible.builtin.file:
+        path: "{{ item.path }}"
+        state: absent
+      loop: "{{ dir_contents.files }}"
+
+    - name: download frontend application
+      get_url:
+        url: https://raw.githubusercontent.com/daws-92s/roboshop-documentation/refs/heads/main/artifacts/frontend-v4.zip
+        dest: /tmp/frontend.zip
+
+    - name: unzip frontend
+      unarchive:
+        src: /tmp/frontend.zip
+        dest: /usr/share/nginx/html/
+        remote_src: yes
+
+    - name : copy roboshop config
+      template:
+        src: roboshop.conf.j2
+        dest: /etc/nginx/default.d/roboshop.conf
+
+    - name: restart nginx
+      service: 
+        name: nginx
+        state: restarted
