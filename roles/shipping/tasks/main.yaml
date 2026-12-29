@@ -13,7 +13,7 @@
         name: common
         tasks_from: systemd-setup
     
-        - name: check cities data is loaded or not
+    - name: check cities data is loaded or not
       command: mysql -h "{{ mysql_host }}" -u root  -p"{{ mysql_password }}" -N -B -e "SELECT COUNT(*) FROM  cities.cities;"
       register: cities_count
       ignore_errors: true
