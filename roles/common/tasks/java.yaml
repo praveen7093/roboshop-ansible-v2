@@ -7,23 +7,8 @@
           - maven
           - java-25-openjdk-devel 
           - mysql
+          - maven-openjdk25 #installin so that we don't need to set JAVA_HOME
         state: present
-    
-    - name : find java 25 path 
-      shell : readlink -f $(ls /usr/lib/jvm/java-25-openjdk*/bin/java | head -1)
-      register: java25
-    
-    - name : print the output
-      debug:
-        msg : "{{ java25 }}"
-
-    - name : make java 25 as defdault
-      command : alternatives --set java {{ java25.stdout }}
-
-    - name : set JAVA_HOME
-      copy:
-        content: "export JAVA_HOME={{ java25.stdout | dirname | dirname }}"
-        dest: /etc/profile.d/java.sh
     
     - name: build {{ component }}
       command: mvn clean package
@@ -35,9 +20,4 @@
     - name: move {{ component }} jar file
       command: mv target/{{ component }}.jar {{ component }}.jar
       args:
-        chdir: /app
-
-    -  name: move {{ component }} .jar file
-       command: mv target/{{ component }}.jar {{ component }}.jar
-       args:
         chdir: /app

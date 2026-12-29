@@ -16,7 +16,7 @@
       when: cities_count.rc != 0 or cities_count.stdout | int == 0
       tags: 
       - mysql
-
+    
     - name : create app user
       shell: mysql -h "{{ mysql_host }}" -uroot -p{{ mysql_password }} < /app/db/app-user.sql
       tags: 
